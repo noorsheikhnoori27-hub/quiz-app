@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Quiz App</title>
+</head>
+<body style="background:#DBC2AC; color:#414A37; font-family:Verdana;">
+  <h1>🎯 Choose Your Quiz Settings</h1>
+  
+  <!-- Form to select category and difficulty -->
+  <form method="POST" action="{{ url_for('start_quiz') }}">
+    
+    <label>📚 Category:</label>
+    <select name="category">
+      {% for c in categories %}
+        <option value="{{ c }}">{{ c }}</option>
+      {% endfor %}
+    </select>
+    
+    <br><br>
+    
+    <label>🎯 Difficulty:</label>
+    <select name="difficulty">
+      <option>Easy</option>
+      <option>Medium</option>
+      <option>Hard</option>
+    </select>
+    
+    <br><br>
+    
+    <button type="submit" style="background:#99744A; color:white; padding:10px 20px;">
+      🚀 Start Quiz
+    </button>
+  </form>
+</body>
+</html>

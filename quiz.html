@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Quiz</title>
+  <script>
+    let timeLeft = 20; // 20 seconds per question
+    function countdown() {
+      if (timeLeft <= 0) {
+        document.getElementById("timer").innerHTML = "⏰ Time's up!";
+        // If no option selected, set hidden field to "no_answer"
+        let form = document.getElementById("quizForm");
+        if (!form.querySelector('input[name="option"]:checked')) {
+          document.getElementById("timeout").value = "no_answer";
+        }
+        form.submit();
+      } else {
+        document.getElementById("timer").innerHTML = "⏳ Time left: " + timeLeft + "s";
+        timeLeft -= 1;
+        setTimeout(countdown, 1000);
+      }
+    }
+    window.onload = countdown;
+  </script>
+</head>
+<body style="background:#DBC2AC; color:#414A37; font-family:Verdana;">
+  <h2>Question {{ qnum }} of {{ total }}</h2>
+  <p>{{ question['question'] }}</p>
+
+  <!-- Timer display -->
+  <div id="timer" style="font-weight:bold; color:#B33A3A;"></div>
+
+  <form id="quizForm" method="POST" action="{{ url_for('confirm') }}">
+    {% for opt in question['options'] %}
+      <input type="radio" name="option" value="{{ opt }}"> {{ opt }} <br>
+    {% endfor %}
+    <!-- Hidden field for timeout -->
+    <input type="hidden" name="option" id="timeout" value="">
+    <br>
+    <button type="submit" style="background:#6A9A5C; color:white; padding:10px 20px;">
+      ✅ Confirm Answer
+    </button>
+  </form>
+</body>
+</html>
